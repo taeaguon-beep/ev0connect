@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ev0connect — Business-only networking</title>
+  <style>
+    :root{
+      --dark-red:#7A0B0B;
+      --red:#D7261E;
+      --orange:#FF6A00;
+      --white:#FFFFFF;
+      --ink:#111111;
+      --muted:#555;
+      --bg:#fff7f2;
+      --card:#ffffff;
+      --border:#e7e1dd;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius:16px;
+      --text: 13px;
+      --lh: 1.35;
+      --gap: 10px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-size: var(--text);
+      line-height: var(--lh);
+      color: var(--ink);
+      background: radial-gradient(1200px 700px at 10% -10%, rgba(255,106,0,.18), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(215,38,30,.14), transparent 55%),
+                  var(--bg);
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1100px; margin:0 auto; padding: 14px 14px 60px}
+    header{
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,247,242,.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(231,225,221,.8);
+    }
+    .topbar{
+      max-width:1100px; margin:0 auto; padding: 10px 14px;
+      display:flex; align-items:center; justify-content:space-between; gap: 10px;
+    }
+
+    .brand{display:flex; align-items:center; gap:10px}
+    .brand h1{
+      margin:0;
+      font-size: 15px;
+      letter-spacing: .2px;
+      color: var(--dark-red);
+      font-weight: 800;
+    }
+    .badge{
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background:#fff;
+      color: var(--muted);
+    }
+
+    .nav{
+      display:flex; align-items:center; gap: 6px; flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+    .nav button{
+      border:1px solid var(--border);
+      background: #fff;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      cursor:pointer;
+    }
+    .nav button.primary{
+      border-color: transparent;
+      background: linear-gradient(90deg, var(--red), var(--orange));
+      color:#fff;
+      font-weight:700;
+    }
+    .nav button:hover{filter: brightness(.98)}
+    .nav button:active{transform: translateY(1px)}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 12px;
+    }
+    .card h2{
+      margin:0 0 8px;
+      font-size: 13px;
+      letter-spacing: .2px;
+      color: var(--dark-red);
+    }
+    .muted{color: var(--muted)}
+    .tiny{font-size: 11px; color: var(--muted)}
+    .pill{
+      display:inline-flex; align-items:center; gap:6px;
+      padding: 4px 8px; border-radius: 999px;
+      border:1px solid var(--border);
+      background: #fff;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .row{display:flex; gap: 10px; flex-wrap: wrap}
+    .row > *{flex:1}
+    .row .fit{flex: 0 0 auto}
+
+    input, select, textarea{
+      width:100%;
+      border:1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 12px;
+      outline:none;
+      background:#fff;
+    }
+    textarea{min-height: 80px; resize: vertical}
+    label{display:block; margin: 8px 0 6px; font-weight: 650; font-size: 12px}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 12px;
+      cursor:pointer;
+      gap: 8px;
+      user-select:none;
+    }
+    .btn.primary{
+      border-color: transparent;
+      background: linear-gradient(90deg, var(--orange), var(--red));
+      color:#fff;
+      font-weight: 800;
+    }
+    .btn.danger{
+      border-color: transparent;
+      background: var(--dark-red);
+      color:#fff;
+      font-weight: 800;
+    }
+    .btn:active{transform: translateY(1px)}
+
+    .sectionTitle{
+      display:flex; align-items:center; justify-content:space-between; gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tabs{
+      display:flex; gap: 6px; flex-wrap: wrap;
+      margin: 10px 0 0;
+    }
+    .tab{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      background:#fff;
+      cursor:pointer;
+      font-size: 12px;
+    }
+    .tab.active{
+      border-color: transparent;
+      background: linear-gradient(90deg, rgba(215,38,30,.15), rgba(255,106,0,.15));
+      color: var(--dark-red);
+      font-weight: 800;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 650px){ .split{grid-template-columns:1fr} }
+
+    .list{
+      display:flex; flex-direction:column; gap: 8px;
+      margin-top: 8px;
+    }
+    .item{
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      background: #fff;
+    }
+    .itemHead{
+      display:flex; align-items:center; justify-content:space-between; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tag{
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(255,106,0,.12);
+      border: 1px solid rgba(255,106,0,.25);
+      color: var(--dark-red);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .footerNote{
+      margin-top: 14px;
+      padding: 10px;
+      border: 1px dashed rgba(122,11,11,.35);
+      border-radius: 14px;
+      background: rgba(255,106,0,.06);
+      color: #3b1b1b;
+    }
+
+    /* simple modal */
+    .modalBackdrop{
+      position: fixed; inset: 0; background: rgba(0,0,0,.35);
+      display:none; align-items:center; justify-content:center; padding: 14px;
+      z-index: 60;
+    }
+    .modal{
+      max-width: 520px; width:100%;
+      background:#fff; border:1px solid var(--border);
+      border-radius: 18px; box-shadow: var(--shadow);
+      padding: 12px;
+    }
+    .modalTop{display:flex; align-items:center; justify-content:space-between; gap:10px}
+    .x{border:none; background:transparent; font-size: 18px; cursor:pointer}
+    .hr{height:1px; background: var(--border); margin: 10px 0}
+
+    /* handshake logo */
+    .logoSvg{width:34px; height:34px}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <!-- Handshake logo -->
+      <svg class="logoSvg" viewBox="0 0 64 64" fill="none" aria-label="Ev0connect logo">
+        <path d="M10 26c6-6 14-6 20 0l2 2" stroke="#FF6A00" stroke-width="4" stroke-linecap="round"/>
+        <path d="M54 26c-6-6-14-6-20 0l-2 2" stroke="#D7261E" stroke-width="4" stroke-linecap="round"/>
+        <path d="M22 30l10 10c2 2 6 2 8 0l10-10" stroke="#7A0B0B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 40l6 6M38 46l6-6" stroke="#7A0B0B" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+
+      <div>
+        <h1>Ev0connect</h1>
+        <div class="tiny">Business-only networking • Posts • DMs • Groups • Video • AI</div>
+      </div>
+      <span class="badge" id="accountBadge">Not signed in</span>
+    </div>
+
+    <div class="nav">
+      <button onclick="showPanel('home')">Home</button>
+      <button onclick="showPanel('feed')">Feed</button>
+      <button onclick="showPanel('messages')">Messages</button>
+      <button onclick="showPanel('groups')">Groups</button>
+      <button onclick="showPanel('video')">Live Video</button>
+      <button onclick="showPanel('assistant')">AI Assistant</button>
+      <button onclick="showPanel('settings')">Settings</button>
+      <button onclick="showPanel('pricing')">Pricing</button>
+      <button class="primary" onclick="openModal('authModal')">Sign up / Log in</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <!-- LEFT MAIN -->
+    <div class="card">
+      <!-- HOME -->
+      <section id="panel-home">
+        <div class="sectionTitle">
+          <h2>Front Page — Featured Seminar (Advertise Here)</h2>
+          <span class="pill">Business only</span>
+        </div>
+
+        <div class="item">
+          <div class="itemHead">
+            <div style="font-weight:800; color:var(--dark-red)">🚀 Seminar Spotlight: “Close More Deals in 30 Days”</div>
+            <span class="tag">SEMINAR</span>
+          </div>
+          <div class="muted">Host: Ev0connect Community • Date: Feb 15 • Location: Online</div>
+          <div style="margin-top:8px" class="row">
+            <button class="btn primary fit" onclick="alert('Demo: seminar ad click! In a real app this opens your seminar page.')">Advertise your seminar</button>
+            <button class="btn fit" onclick="openModal('authModal')">Start 7-day free trial</button>
+          </div>
+        </div>
+
+        <div class="split" style="margin-top:10px">
+          <div class="item">
+            <div style="font-weight:800; color:var(--dark-red); margin-bottom:6px">What Ev0connect is for</div>
+            <ul class="muted" style="margin:0; padding-left:16px">
+              <li>Meet people for <b>business only</b></li>
+              <li>Create a profile with business info</li>
+              <li>Daily posts: meetings/events, recruiting, advice, motivation</li>
+              <li>Direct messaging + groups (up to 50)</li>
+              <li>Live video rooms (up to 30)</li>
+              <li>AI assistant for Q&amp;A</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div style="font-weight:800; color:var(--dark-red); margin-bottom:6px">Your trial & plans</div>
+            <div class="muted">7-day free trial starts at sign-up. After trial:</div>
+            <div class="list" style="margin-top:8px">
+              <div class="item">
+                <div class="itemHead">
+                  <b>Basic</b><span class="tag">$2 / month</span>
+                </div>
+                <div class="tiny">Feed + DMs + Groups</div>
+              </div>
+              <div class="item">
+                <div class="itemHead">
+                  <b>Premium</b><span class="tag">$5 / month</span>
+                </div>
+                <div class="tiny">Everything in Basic + Media uploads</div>
+              </div>
+              <div class="item">
+                <div class="itemHead">
+                  <b>VIP</b><span class="tag">$10 / month</span>
+                </div>
+                <div class="tiny">Everything + Video rooms + Priority AI</div>
+              </div>
+            </div>
+            <div style="margin-top:8px">
+              <button class="btn primary" onclick="showPanel('pricing')">See pricing & subscribe</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footerNote tiny">
+          Demo note: This HTML file shows the UI and basic limits (50 group members, 30 video participants).
+          To make it real (Stripe, accounts, storage, video rooms), follow the “Make it real” steps below.
+        </div>
+      </section>
+
+      <!-- FEED -->
+      <section id="panel-feed" style="display:none">
+        <div class="sectionTitle">
+          <h2>Business Feed — Daily Posts (Meetings / Events / Recruiting / Advice / Motivation)</h2>
+          <span class="pill" id="trialPill">Trial: not started</span>
+        </div>
+
+        <div class="item">
+          <div style="font-weight:800; color:var(--dark-red)">Create a post (business-only)</div>
+
+          <div class="row" style="margin-top:8px">
+            <div>
+              <label>Post type</label>
+              <select id="postType">
+                <option value="MEETING">Meeting</option>
+                <option value="EVENT">Event</option>
+                <option value="RECRUITING">Recruiting</option>
+                <option value="ADVICE">Business Advice</option>
+                <option value="MOTIVATION">Motivation</option>
+              </select>
+            </div>
+            <div>
+              <label>Title</label>
+              <input id="postTitle" placeholder="Example: Hiring 2 SDRs (remote)" />
+            </div>
+          </div>
+
+          <label style="margin-top:8px">Content</label>
+          <textarea id="postContent" placeholder="Keep it professional. Business-only posts."></textarea>
+
+          <label>Upload media (demo)</label>
+          <input id="postMedia" type="file" accept="image/*,video/*" />
+
+          <div class="row" style="margin-top:8px">
+            <button class="btn primary fit" onclick="createPost()">Post</button>
+            <button class="btn fit" onclick="seedFeed()">Add example posts</button>
+          </div>
+
+          <div class="tiny" style="margin-top:8px">
+            Rule: Posts must be business-only. (In a real app, you’d enforce this with moderation.)
+          </div>
+        </div>
+
+        <div class="list" id="feedList"></div>
+      </section>
+
+      <!-- MESSAGES -->
+      <section id="panel-messages" style="display:none">
+        <div class="sectionTitle">
+          <h2>Direct Messages</h2>
+          <span class="pill">1-to-1 chat</span>
+        </div>
+
+        <div class="split">
+          <div class="item">
+            <div style="font-weight:800; color:var(--dark-red)">Contacts (demo)</div>
+            <div class="list" id="contactList"></div>
+            <button class="btn" style="margin-top:8px" onclick="seedContacts()">Add demo contacts</button>
+          </div>
+
+          <div class="item">
+            <div style="font-weight:800; color:var(--dark-red)">Conversation</div>
+            <div class="list" id="chatList" style="max-height:260px; overflow:auto"></div>
+
+            <div class="row" style="margin-top:8px">
+              <input id="chatInput" placeholder="Type a business message…" />
+              <button class="btn primary fit" onclick="sendDM()">Send</button>
+            </div>
+            <div class="tiny" style="margin-top:8px">Demo only — messages are stored in your browser (localStorage).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GROUPS -->
+      <section id="panel-groups" style="display:none">
+        <div class="sectionTitle">
+          <h2>Groups (max 50 members)</h2>
+          <span class="pill" id="groupCountPill">0 / 50 members</span>
+        </div>
+
+        <div class="item">
+          <div style="font-weight:800; color:var(--dark-red)">Create / Join a group</div>
+          <div class="row" style="margin-top:8px">
+            <input id="groupName" placeholder="Group name (Example: Chicago Startup Founders)" />
+            <button class="btn primary fit" onclick="createGroup()">Create</button>
+          </div>
+
+          <div class="row" style="margin-top:8px">
+            <input id="memberName" placeholder="Add member name (demo)" />
+            <button class="btn fit" onclick="addMember()">Add member</button>
+            <button class="btn fit" onclick="seedMembers()">Add 10 demo members</button>
+          </div>
+
+          <div class="tiny" style="margin-top:8px">
+            This demo enforces the 50-member limit on the front-end.
+          </div>
+        </div>
+
+        <div class="item">
+          <div style="font-weight:800; color:var(--dark-red)">Members</div>
+          <div class="list" id="memberList"></div>
+        </div>
+      </section>
+
+      <!-- VIDEO -->
+      <section id="panel-video" style="display:none">
+        <div class="sectionTitle">
+          <h2>Live Video Room (max 30 participants)</h2>
+          <span class="pill" id="videoCountPill">0 / 30 joined</span>
+        </div>
+
+        <div class="item">
+          <div class="row">
+            <input id="videoName" placeholder="Your name (demo)" />
+            <button class="btn primary fit" onclick="joinVideo()">Join</button>
+            <button class="btn fit" onclick="leaveVideo()">Leave</button>
+          </div>
+          <div class="tiny" style="margin-top:8px">
+            Demo only: This uses a placeholder embed and participant counter. Real 30-person video requires a service like LiveKit/Twilio/WebRTC signaling.
+          </div>
+        </div>
+
+        <div class="item">
+          <div style="font-weight:800; color:var(--dark-red); margin-bottom:6px">Video Embed (demo placeholder)</div>
+          <iframe
+            title="Video placeholder"
+            width="100%"
+            height="280"
+            style="border:1px solid var(--border); border-radius: 14px"
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- AI ASSISTANT -->
+      <section id="panel-assistant" style="display:none">
+        <div class="sectionTitle">
+          <h2>AI Assistant (demo)</h2>
+          <span class="pill">Ask anything</span>
+        </div>
+
+        <div class="item">
+          <div style="font-weight:800; color:var(--dark-red)">Ask a question</div>
+          <div class="row" style="margin-top:8px">
+            <input id="aiQ" placeholder="Example: Write a recruiting message for a sales role." />
+            <button class="btn primary fit" onclick="askAI()">Ask</button>
+          </div>
+          <div class="hr"></div>
+          <div id="aiA" class="muted">Answer will appear here…</div>
+          <div class="tiny" style="margin-top:8px">
+            Demo only: This uses a fake response. Real AI needs a server API key call (OpenAI, etc.).
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="panel-settings" style="display:none">
+        <div class="sectionTitle">
+          <h2>Settings — Edit Profile</h2>
+          <span class="pill">Profile</span>
+        </div>
+
+        <div class="item">
+          <div class="split">
+            <div>
+              <label>Full name</label>
+              <input id="sName" placeholder="Your name" />
+            </div>
+            <div>
+              <label>Email</label>
+              <input id="sEmail" placeholder="you@company.com" />
+            </div>
+          </div>
+
+          <div class="split">
+            <div>
+              <label>Business name</label>
+              <input id="sBiz" placeholder="Business / Brand name" />
+            </div>
+            <div>
+              <label>Role / Title</label>
+              <input id="sRole" placeholder="Founder, Sales, Engineer…" />
+            </div>
+          </div>
+
+          <label>Website</label>
+          <input id="sWeb" placeholder="https://…" />
+
+          <label>Bio (business only)</label>
+          <textarea id="sBio" placeholder="What you do, who you help, what you're looking for."></textarea>
+
+          <div class="row" style="margin-top:8px">
+            <button class="btn primary fit" onclick="saveProfile()">Save profile</button>
+            <button class="btn fit" onclick="resetDemo()">Reset demo</button>
+          </div>
+
+          <div class="tiny" style="margin-top:8px">
+            Demo only: saves to your browser localStorage.
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="panel-pricing" style="display:none">
+        <div class="sectionTitle">
+          <h2>Pricing — 7-Day Free Trial Then Subscription</h2>
+          <span class="pill" id="subPill">No subscription</span>
+        </div>
+
+        <div class="split">
+          <div class="item">
+            <div class="itemHead">
+              <b>Basic</b> <span class="tag">$2 / month</span>
+            </div>
+            <div class="muted">Best for networking + DMs + groups.</div>
+            <div style="margin-top:8px">
+              <button class="btn primary" onclick="startCheckout('BASIC')">Start trial (Basic)</button>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="itemHead">
+              <b>Premium</b> <span class="tag">$5 / month</span>
+            </div>
+            <div class="muted">Adds media uploads + more posting tools.</div>
+            <div style="margin-top:8px">
+              <button class="btn primary" onclick="startCheckout('PREMIUM')">Start trial (Premium)</button>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="itemHead">
+              <b>VIP</b> <span class="tag">$10 / month</span>
+            </div>
+            <div class="muted">Adds video rooms + priority AI.</div>
+            <div style="margin-top:8px">
+              <button class="btn primary" onclick="startCheckout('VIP')">Start trial (VIP)</button>
+            </div>
+          </div>
+
+          <div class="item">
+            <div style="font-weight:800; color:var(--dark-red)">Stripe Subscription (real setup)</div>
+            <div class="tiny">
+              This HTML file can’t process payments by itself. To accept payments you need:
+              <ol style="margin:6px 0 0; padding-left:16px">
+                <li>A backend server (Node/Next.js) to create Stripe Checkout sessions</li>
+                <li>A Stripe webhook to confirm subscriptions</li>
+                <li>Then redirect users to Stripe Checkout</li>
+              </ol>
+            </div>
+            <div style="margin-top:8px" class="tiny">
+              You’ll find the detailed steps right below after the code section (“Make it real with Stripe”).
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="card">
+      <h2>Quick Actions</h2>
+
+      <div class="list">
+        <div class="item">
+          <div class="itemHead">
+            <b>Account</b>
+            <span class="tag" id="trialTag">TRIAL OFF</span>
+          </div>
+          <div class="tiny">Start your 7-day trial to unlock features.</div>
+          <div style="margin-top:8px" class="row">
+            <button class="btn primary fit" onclick="openModal('authModal')">Sign up</button>
+            <button class="btn fit" onclick="showPanel('pricing')">Subscribe</button>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="itemHead">
+            <b>Post ideas</b>
+            <span class="tag">BUSINESS</span>
+          </div>
+          <div class="tiny">Meeting • Event • Recruiting • Advice • Motivation</div>
+          <button class="btn" style="margin-top:8px" onclick="showPanel('feed')">Create a post</button>
+        </div>
+
+        <div class="item">
+          <div class="itemHead">
+            <b>Safety rules</b>
+            <span class="tag">ONLY BUSINESS</span>
+          </div>
+          <div class="tiny">
+            No personal dating, drama, or non-business posts. Keep it professional.
+          </div>
+        </div>
+
+        <div class="item">
+          <div style="font-weight:800; color:var(--dark-red)">Demo status</div>
+          <div class="tiny" id="demoStatus">Ready.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modalBackdrop" id="authModalBackdrop" onclick="closeModalOnBackdrop(event,'authModal')">
+  <div class="modal" id="authModal">
+    <div class="modalTop">
+      <div style="font-weight:900; color:var(--dark-red)">Sign up / Log in (demo)</div>
+      <button class="x" onclick="closeModal('authModal')">×</button>
+    </div>
+    <div class="hr"></div>
+
+    <label>Name</label>
+    <input id="authName" placeholder="Your name" />
+
+    <label>Email</label>
+    <input id="authEmail" placeholder="you@company.com" />
+
+    <label>Business name</label>
+    <input id="authBiz" placeholder="Company / Brand" />
+
+    <div class="row" style="margin-top:10px">
+      <button class="btn primary fit" onclick="signupDemo()">Create account (start trial)</button>
+      <button class="btn fit" onclick="loginDemo()">Log in</button>
+    </div>
+
+    <div class="tiny" style="margin-top:10px">
+      Demo only: This “account” is saved in your browser. Real auth needs a backend.
+    </div>
+  </div>
+</div>
+
+<script>
+  // ------- Simple single-file demo state (localStorage) -------
+  const LS = {
+    user: "ev0_user",
+    trial: "ev0_trial",
+    sub: "ev0_sub",
+    posts: "ev0_posts",
+    contacts: "ev0_contacts",
+    chats: "ev0_chats",
+    group: "ev0_group",
+    video: "ev0_video"
+  };
+
+  const state = {
+    activePanel: "home",
+    activeContact: null
+  };
+
+  function $(id){ return document.getElementById(id); }
+
+  function showPanel(name){
+    const panels = ["home","feed","messages","groups","video","assistant","settings","pricing"];
+    panels.forEach(p => {
+      const el = $("panel-"+p);
+      if (el) el.style.display = (p === name ? "block" : "none");
+    });
+    state.activePanel = name;
+    setStatus("Viewing: " + name);
+    refreshAll();
+  }
+
+  function openModal(name){
+    $(name+"Backdrop").style.display = "flex";
+  }
+  function closeModal(name){
+    $(name+"Backdrop").style.display = "none";
+  }
+  function closeModalOnBackdrop(e, name){
+    if (e.target && e.target.id === name+"Backdrop") closeModal(name);
+  }
+
+  function setStatus(text){
+    $("demoStatus").textContent = text;
+  }
+
+  function getUser(){ return JSON.parse(localStorage.getItem(LS.user) || "null"); }
+  function setUser(u){ localStorage.setItem(LS.user, JSON.stringify(u)); }
+  function getTrial(){ return JSON.parse(localStorage.getItem(LS.trial) || "null"); }
+  function setTrial(t){ localStorage.setItem(LS.trial, JSON.stringify(t)); }
+  function getSub(){ return JSON.parse(localStorage.getItem(LS.sub) || "null"); }
+  function setSub(s){ localStorage.setItem(LS.sub, JSON.stringify(s)); }
+
+  function signupDemo(){
+    const u = {
+      name: $("authName").value.trim() || "New User",
+      email: $("authEmail").value.trim() || "user@company.com",
+      business: $("authBiz").value.trim() || "My Business"
+    };
+    setUser(u);
+
+    // start 7-day trial (demo)
+    const now = Date.now();
+    setTrial({ startedAt: now, endsAt: now + 7*24*60*60*1000 });
+
+    closeModal("authModal");
+    setStatus("Account created. Trial started.");
+    showPanel("feed");
+    refreshAll();
+  }
+
+  function loginDemo(){
+    const existing = getUser();
+    if (!existing){
+      alert("No demo account found. Click 'Create account (start trial)' first.");
+      return;
+    }
+    closeModal("authModal");
+    setStatus("Logged in as " + existing.name);
+    refreshAll();
+  }
+
+  function isTrialActive(){
+    const t = getTrial();
+    if (!t) return false;
+    return Date.now() < t.endsAt;
+  }
+
+  function refreshAccountBadges(){
+    const u = getUser();
+    $("accountBadge").textContent = u ? (u.name + " • " + (u.business||"")) : "Not signed in";
+
+    const trial = getTrial();
+    const active = isTrialActive();
+    $("trialTag").textContent = active ? "TRIAL ON" : "TRIAL OFF";
+    $("trialPill").textContent = active ? "Trial: active" : "Trial: not started";
+    $("trialPill").style.borderColor = active ? "rgba(255,106,0,.35)" : "var(--border)";
+    $("trialPill").style.background = active ? "rgba(255,106,0,.08)" : "#fff";
+
+    const sub = getSub();
+    $("subPill").textContent = sub ? ("Subscribed: " + sub.plan) : "No subscription";
+  }
+
+  // ------- Feed -------
+  function getPosts(){ return JSON.parse(localStorage.getItem(LS.posts) || "[]"); }
+  function setPosts(p){ localStorage.setItem(LS.posts, JSON.stringify(p)); }
+
+  function createPost(){
+    const u = getUser();
+    if (!u){ alert("Please sign up / log in first."); return; }
+
+    const type = $("postType").value;
+    const title = $("postTitle").value.trim();
+    const content = $("postContent").value.trim();
+
+    if (!title || !content){ alert("Add a title and content."); return; }
+
+    // demo media
+    const file = $("postMedia").files[0];
+    const mediaName = file ? file.name : null;
+
+    const newPost = {
+      id: crypto.randomUUID(),
+      by: u.name,
+      business: u.business,
+      type,
+      title,
+      content,
+      mediaName,
+      createdAt: new Date().toISOString()
+    };
+
+    const posts = [newPost, ...getPosts()];
+    setPosts(posts);
+
+    $("postTitle").value = "";
+    $("postContent").value = "";
+    $("postMedia").value = "";
+
+    setStatus("Posted to feed.");
+    renderFeed();
+  }
+
+  function seedFeed(){
+    const demo = [
+      {type:"RECRUITING", title:"Hiring: Junior Web Developer (remote)", content:"Looking for a hungry learner. DM with portfolio + time zone.", mediaName:null},
+      {type:"EVENT", title:"Free Workshop: Branding for Founders", content:"60 minutes. Bring your product and we’ll craft your positioning.", mediaName:"flyer.png"},
+      {type:"ADVICE", title:"3 ways to improve close rate this week", content:"1) follow-up faster 2) clear next steps 3) send recap emails.", mediaName:null},
+      {type:"MOTIVATION", title:"Don’t wait for perfect—ship it.", content:"Momentum beats perfection. Post your win for the day.", mediaName:null},
+      {type:"MEETING", title:"Networking call: founders in Chicago", content:"Tonight 7pm. Share what you’re building & who you want to meet.", mediaName:null}
+    ];
+    const u = getUser() || {name:"Ev0 Team", business:"Ev0connect"};
+    const posts = demo.map(d => ({
+      id: crypto.randomUUID(),
+      by: u.name,
+      business: u.business,
+      ...d,
+      createdAt: new Date(Date.now() - Math.floor(Math.random()*3)*86400000).toISOString()
+    }));
+    setPosts([...posts, ...getPosts()]);
+    setStatus("Added example posts.");
+    renderFeed();
+  }
+
+  function niceType(t){
+    return ({
+      MEETING:"Meeting",
+      EVENT:"Event",
+      RECRUITING:"Recruiting",
+      ADVICE:"Business Advice",
+      MOTIVATION:"Motivation"
+    })[t] || t;
+  }
+
+  function renderFeed(){
+    const list = $("feedList");
+    const posts = getPosts();
+    list.innerHTML = posts.length ? "" : `<div class="tiny muted">No posts yet. Create one above.</div>`;
+
+    posts.forEach(p => {
+      const dt = new Date(p.createdAt);
+      const media = p.mediaName ? `<div class="tiny" style="margin-top:6px">📎 Media: <b>${escapeHtml(p.mediaName)}</b> (demo)</div>` : "";
+      const el = document.createElement("div");
+      el.className = "item";
+      el.innerHTML = `
+        <div class="itemHead">
+          <div><b>${escapeHtml(p.title)}</b><div class="tiny muted">${escapeHtml(p.by)} • ${escapeHtml(p.business||"")} • ${dt.toLocaleString()}</div></div>
+          <span class="tag">${niceType(p.type)}</span>
+        </div>
+        <div class="muted">${escapeHtml(p.content)}</div>
+        ${media}
+      `;
+      list.appendChild(el);
+    });
+  }
+
+  // ------- Messages -------
+  function getContacts(){ return JSON.parse(localStorage.getItem(LS.contacts) || "[]"); }
+  function setContacts(c){ localStorage.setItem(LS.contacts, JSON.stringify(c)); }
+
+  function getChats(){ return JSON.parse(localStorage.getItem(LS.chats) || "{}"); }
+  function setChats(c){ localStorage.setItem(LS.chats, JSON.stringify(c)); }
+
+  function seedContacts(){
+    const demo = [
+      {id:"c1", name:"Ava (Founder)", business:"Bloom Labs"},
+      {id:"c2", name:"Noah (Recruiter)", business:"TalentBridge"},
+      {id:"c3", name:"Mia (Sales)", business:"Pipeline Pro"}
+    ];
+    setContacts(demo);
+    state.activeContact = demo[0].id;
+    setStatus("Added demo contacts.");
+    renderContacts();
+    renderChat();
+  }
+
+  function renderContacts(){
+    const list = $("contactList");
+    const contacts = getContacts();
+    list.innerHTML = contacts.length ? "" : `<div class="tiny muted">No contacts yet. Add demo contacts.</div>`;
+
+    contacts.forEach(c => {
+      const el = document.createElement("div");
+      el.className = "item";
+      el.style.cursor = "pointer";
+      el.style.borderColor = (state.activeContact === c.id) ? "rgba(255,106,0,.45)" : "var(--border)";
+      el.innerHTML = `<b>${escapeHtml(c.name)}</b><div class="tiny muted">${escapeHtml(c.business)}</div>`;
+      el.onclick = () => { state.activeContact = c.id; renderContacts(); renderChat(); };
+      list.appendChild(el);
+    });
+  }
+
+  function renderChat(){
+    const chat = $("chatList");
+    const contacts = getContacts();
+    const active = contacts.find(c => c.id === state.activeContact);
+    if (!active){
+      chat.innerHTML = `<div class="tiny muted">Pick a contact to start messaging.</div>`;
+      return;
+    }
+
+    const chats = getChats();
+    const thread = chats[active.id] || [];
+    chat.innerHTML = thread.length ? "" : `<div class="tiny muted">No messages yet. Say hello.</div>`;
+
+    thread.forEach(m => {
+      const el = document.createElement("div");
+      el.className = "item";
+      el.innerHTML = `<div class="tiny muted">${escapeHtml(m.by)} • ${new Date(m.at).toLocaleString()}</div>
+                      <div>${escapeHtml(m.body)}</div>`;
+      chat.appendChild(el);
+    });
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function sendDM(){
+    const u = getUser();
+    if (!u){ alert("Please sign up / log in first."); return; }
+    const contacts = getContacts();
+    const active = contacts.find(c => c.id === state.activeContact);
+    if (!active){ alert("Choose a contact (add demo contacts first)."); return; }
+
+    const text = $("chatInput").value.trim();
+    if (!text) return;
+
+    const chats = getChats();
+    const thread = chats[active.id] || [];
+    thread.push({ by: u.name, body: text, at: new Date().toISOString() });
+
+    chats[active.id] = thread;
+    setChats(chats);
+    $("chatInput").value = "";
+    setStatus("Message sent (demo).");
+    renderChat();
+  }
+
+  // ------- Groups -------
+  function getGroup(){ return JSON.parse(localStorage.getItem(LS.group) || "null"); }
+  function setGroup(g){ localStorage.setItem(LS.group, JSON.stringify(g)); }
+
+  function createGroup(){
+    const u = getUser();
+    if (!u){ alert("Please sign up / log in first."); return; }
+    const name = $("groupName").value.trim();
+    if (!name){ alert("Enter a group name."); return; }
+
+    const g = { name, members: [{name:u.name, business:u.business}], createdAt: new Date().toISOString() };
+    setGroup(g);
+    $("groupName").value = "";
+    setStatus("Group created.");
+    renderGroup();
+  }
+
+  function addMember(){
+    const g = getGroup();
+    if (!g){ alert("Create a group first."); return; }
+
+    const n = $("memberName").value.trim();
+    if (!n){ alert("Enter a member name."); return; }
+
+    if (g.members.length >= 50){
+      alert("Group is full (50 members max).");
+      return;
+    }
+    g.members.push({name:n, business:""});
+    setGroup(g);
+    $("memberName").value = "";
+    setStatus("Member added.");
+    renderGroup();
+  }
+
+  function seedMembers(){
+    const g = getGroup();
+    if (!g){ alert("Create a group first."); return; }
+    for (let i=0;i<10;i++){
+      if (g.members.length >= 50) break;
+      g.members.push({name:"Member "+(g.members.length+1), business:"Company "+(g.members.length+1)});
+    }
+    setGroup(g);
+    setStatus("Added demo members.");
+    renderGroup();
+  }
+
+  function renderGroup(){
+    const g = getGroup();
+    const pill = $("groupCountPill");
+    const list = $("memberList");
+
+    if (!g){
+      pill.textContent = "0 / 50 members";
+      list.innerHTML = `<div class="tiny muted">No group yet. Create one above.</div>`;
+      return;
+    }
+
+    pill.textContent = g.members.length + " / 50 members";
+    list.innerHTML = "";
+
+    g.members.forEach((m, idx) => {
+      const el = document.createElement("div");
+      el.className = "item";
+      el.innerHTML = `<b>${escapeHtml(m.name)}</b><div class="tiny muted">${escapeHtml(m.business || "")}</div>`;
+      if (idx === 0) el.style.borderColor = "rgba(215,38,30,.35)";
+      list.appendChild(el);
+    });
+  }
+
+  // ------- Video -------
+  function getVideo(){ return JSON.parse(localStorage.getItem(LS.video) || "[]"); }
+  function setVideo(v){ localStorage.setItem(LS.video, JSON.stringify(v)); }
+
+  function joinVideo(){
+    const u = getUser();
+    if (!u){ alert("Please sign up / log in first."); return; }
+    const name = $("videoName").value.trim() || u.name;
+
+    const participants = getVideo();
+    if (participants.includes(name)){
+      setStatus("Already in room.");
+      renderVideo();
+      return;
+    }
+    if (participants.length >= 30){
+      alert("Room is full (30 max).");
+      return;
+    }
+    participants.push(name);
+    setVideo(participants);
+    setStatus(name + " joined the room (demo).");
+    renderVideo();
+  }
+
+  function leaveVideo(){
+    const u = getUser();
+    const name = $("videoName").value.trim() || (u ? u.name : "");
+    if (!name){ alert("Enter your name."); return; }
+
+    let participants = getVideo();
+    participants = participants.filter(p => p !== name);
+    setVideo(participants);
+    setStatus(name + " left the room (demo).");
+    renderVideo();
+  }
+
+  function renderVideo(){
+    const participants = getVideo();
+    $("videoCountPill").textContent = participants.length + " / 30 joined";
+  }
+
+  // ------- AI (demo) -------
+  function askAI(){
+    const q = $("aiQ").value.trim();
+    if (!q) return;
+    // Fake AI answer — replace with a real API call in a real app.
+    const answer = "Demo AI: Here’s a business-focused response:\n\n" +
+      "• Keep it short and specific\n" +
+      "• Include who you’re targeting\n" +
+      "• Add a clear next step\n\n" +
+      "Your question: " + q;
+
+    $("aiA").textContent = answer;
+    setStatus("AI answered (demo).");
+  }
+
+  // ------- Settings/Profile -------
+  function saveProfile(){
+    const u = getUser() || {};
+    const updated = {
+      name: $("sName").value.trim() || u.name || "User",
+      email: $("sEmail").value.trim() || u.email || "user@company.com",
+      business: $("sBiz").value.trim() || u.business || "Business",
+      role: $("sRole").value.trim() || "",
+      website: $("sWeb").value.trim() || "",
+      bio: $("sBio").value.trim() || ""
+    };
+    setUser(updated);
+    setStatus("Profile saved.");
+    refreshAll();
+  }
+
+  function loadProfileIntoSettings(){
+    const u = getUser();
+    if (!u) return;
+    $("sName").value = u.name || "";
+    $("sEmail").value = u.email || "";
+    $("sBiz").value = u.business || "";
+    $("sRole").value = u.role || "";
+    $("sWeb").value = u.website || "";
+    $("sBio").value = u.bio || "";
+  }
+
+  // ------- Pricing / Checkout (demo) -------
+  function startCheckout(plan){
+    const u = getUser();
+    if (!u){ alert("Please sign up / log in first."); return; }
+
+    // Demo: mark as subscribed locally
+    setSub({ plan, since: new Date().toISOString() });
+    setStatus("Subscribed to " + plan + " (demo).");
+
+    alert("Demo checkout: In the real version, this button redirects to Stripe Checkout.\n\nPlan: " + plan +
+          "\nTrial: 7 days\nThen billed monthly.");
+    refreshAll();
+  }
+
+  // ------- Utilities -------
+  function resetDemo(){
+    localStorage.removeItem(LS.user);
+    localStorage.removeItem(LS.trial);
+    localStorage.removeItem(LS.sub);
+    localStorage.removeItem(LS.posts);
+    localStorage.removeItem(LS.contacts);
+    localStorage.removeItem(LS.chats);
+    localStorage.removeItem(LS.group);
+    localStorage.removeItem(LS.video);
+    state.activeContact = null;
+    setStatus("Demo reset.");
+    refreshAll();
+    showPanel("home");
+  }
+
+  function refreshAll(){
+    refreshAccountBadges();
+    renderFeed();
+    renderContacts();
+    renderChat();
+    renderGroup();
+    renderVideo();
+    loadProfileIntoSettings();
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, m => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    }[m]));
+  }
+
+  // initial load
+  (function init(){
+    // default contact state
+    const contacts = getContacts();
+    if (contacts.length && !state.activeContact) state.activeContact = contacts[0].id;
+    refreshAll();
+    showPanel("home");
+  })();
+</script>
+</body>
+</html>
